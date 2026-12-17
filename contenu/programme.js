@@ -15,7 +15,7 @@
 */
 window.REVISION = {
   matieres: [
-    { id: "maths", nom: "Maths", resume: "Fonctions, nombres, géométrie, stats.", chapitres: ["fonctions-affines"] },
+    { id: "maths", nom: "Maths", resume: "Fonctions, nombres, géométrie, stats.", chapitres: ["nombres-reels", "arithmetique", "puissances-racines", "calcul-litteral", "equations-inequations", "generalites-fonctions", "fonctions-affines"] },
     { id: "francais", nom: "Français", resume: "Poésie, roman, théâtre, méthode du commentaire.", chapitres: [] },
     { id: "histoire-geo", nom: "Histoire-géo", resume: "Méditerranée antique, Renaissance, Révolution…", chapitres: [] },
     { id: "physique-chimie", nom: "Physique-chimie", resume: "Corps purs, mélanges, mouvements, signaux.", chapitres: [] },

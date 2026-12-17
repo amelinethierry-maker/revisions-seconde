@@ -39,6 +39,7 @@
     return Number(s);
   };
   const melanger = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const tailleEval = n => Math.min(20, Math.max(10, 3 * n));
   const titreMatiere = id => (R.matieres.find(m => m.id === id) || {}).nom || "";
 
   /* ---------- Session en cours (pour ne rien perdre si la page se recharge) ---------- */
@@ -56,7 +57,7 @@
         <p>Des fiches courtes et claires, un mini-contrôle à la fin de chaque chapitre pour vérifier que c'est acquis, et une évaluation par trimestre pour faire le point. Ta progression reste enregistrée sur cet appareil.</p>
         <div class="row" style="align-items:flex-end;gap:18px">
           <div><div class="big">${g} %</div><div>de ta progression globale</div></div>
-          ${dernier ? `<a class="btn alt" href="#${dernier}">Reprendre : ${R.chapitres[dernier].titre}</a>` : `<a class="btn alt" href="#maths-fonctions-affines">Commencer par les fonctions affines</a>`}
+          ${dernier ? `<a class="btn alt" href="#${dernier}">Reprendre : ${R.chapitres[dernier].titre}</a>` : `<a class="btn alt" href="#maths-nombres-reels">Commencer les maths</a>`}
         </div>
         ${bar(g)}
       </div></section>
@@ -77,7 +78,7 @@
       const dispo = ks.filter(k => R.chapitres[k].trimestre === t);
       const res = P.ev[m.id + "-t" + t];
       return dispo.length
-        ? `<a class="card" href="#eval-${m.id}-t${t}"><h3>Évaluation du trimestre ${t}</h3><div class="meta">${dispo.length} chapitre${dispo.length > 1 ? "s" : ""} · 10 questions · note sur 20</div>${res ? `<span class="tag ok">Meilleure note : ${fr(res.note)}/20</span>` : `<span class="tag">Pas encore tentée</span>`}</a>`
+        ? `<a class="card" href="#eval-${m.id}-t${t}"><h3>Évaluation du trimestre ${t}</h3><div class="meta">${dispo.length} chapitre${dispo.length > 1 ? "s" : ""} · ${tailleEval(dispo.length)} questions · note sur 20</div>${res ? `<span class="tag ok">Meilleure note : ${fr(res.note)}/20</span>` : `<span class="tag">Pas encore tentée</span>`}</a>`
         : `<div class="card off"><h3>Évaluation du trimestre ${t}</h3><div class="meta">S'ouvre quand des chapitres de ce trimestre seront en ligne.</div></div>`;
     }).join("");
     app.innerHTML = `
@@ -114,7 +115,7 @@
         <div id="pc">${bar(pctChapitre(k))}</div>
       </div></section>
       <div class="wrap">
-        <nav class="toc" aria-label="Parties du cours">${c.sections.map((x, i) => `<a href="#${k}" data-go="${x.id}" class="${s.lu.includes(x.id) ? "done" : ""}">${i + 1}. ${x.titre}</a>`).join("")}<a href="#${k}" data-go="quiz">Mini-contrôle</a></nav>
+        <nav class="toc" aria-label="Parties du cours">${c.sections.map((x, i) => `<a href="#${k}" data-go="${x.id}" class="${s.lu.includes(x.id) ? "done" : ""}">${i + 1}. ${x.titre}</a>`).join("")}${c.exercices ? `<a href="#${k}" data-go="exos">Exercices corrigés</a>` : ""}<a href="#${k}" data-go="quiz">Mini-contrôle</a></nav>
         ${c.sections.map((x, i) => `
           <article class="bloc" id="s-${x.id}">
             <h2><span>${i + 1}</span>${x.titre}</h2>
@@ -122,6 +123,11 @@
             ${x.labo ? laboHTML() : ""}
             <label class="compris"><input type="checkbox" data-lu="${x.id}" ${s.lu.includes(x.id) ? "checked" : ""}> J'ai compris cette partie</label>
           </article>`).join("")}
+        ${c.exercices ? `<section id="s-exos">
+          <h2 style="margin-top:28px">Exercices corrigés</h2>
+          <p class="note">Cherche d'abord sur ton brouillon, puis ouvre la correction pour comparer.</p>
+          ${c.exercices.map((x, i) => `<article class="bloc"><h3>Exercice ${i + 1}${x.titre ? " : " + x.titre : ""}</h3>${x.enonce}<details class="demo"><summary>Voir la correction</summary>${x.correction}</details></article>`).join("")}
+        </section>` : ""}
         <section id="s-quiz">
           <h2 style="margin-top:28px">Mini-contrôle</h2>
           <p class="note">${c.quiz.length} questions, correction immédiate. Ton meilleur score est gardé${s.quiz != null ? ` (pour l'instant : ${s.quiz}/${c.quiz.length})` : ""}.</p>
@@ -139,7 +145,7 @@
       app.querySelector(`[data-go="${id}"]`)?.classList.toggle("done", cb.checked);
       document.getElementById("pc").innerHTML = bar(pctChapitre(k));
     }));
-    if (app.querySelector(".labo")) labo();
+    if (document.getElementById("graphe")) labo();
     if (!run || run.cle !== k) run = { cle: k, mode: "quiz", questions: c.quiz.map((_, i) => [k, "quiz", i]), rep: {} };
     questionnaire(document.getElementById("quiz"), () => {
       const n = Object.entries(run.rep).filter(([i, v]) => juste(q(run.questions[i]), v)).length;
@@ -156,8 +162,10 @@
     const ks = chapitresDe(m).filter(k => R.chapitres[k].trimestre === t);
     if (!ks.length) { app.innerHTML = `<div class="wrap"><h1 style="margin-top:30px">Pas encore d'évaluation</h1><p>Aucun chapitre de ce trimestre n'est en ligne pour le moment.</p><a class="btn" href="#${m.id}">Retour</a></div>`; return; }
     if (!run || run.cle !== cle) {
-      const tout = ks.flatMap(k => [...R.chapitres[k].quiz.map((_, i) => [k, "quiz", i]), ...(R.chapitres[k].banque || []).map((_, i) => [k, "banque", i])]);
-      run = { cle, mode: "eval", questions: melanger(tout).slice(0, 10), rep: {}, rendu: false };
+      const paquets = melanger(ks).map(k => melanger([...R.chapitres[k].quiz.map((_, i) => [k, "quiz", i]), ...(R.chapitres[k].banque || []).map((_, i) => [k, "banque", i])]));
+      const tire = [];
+      for (let r = 0; tire.length < tailleEval(ks.length) && paquets.some(p => p.length > r); r++) paquets.forEach(p => { if (p[r] && tire.length < tailleEval(ks.length)) tire.push(p[r]); });
+      run = { cle, mode: "eval", questions: tire, rep: {}, rendu: false };
     }
     const res = P.ev[m.id + "-t" + t];
     app.innerHTML = `

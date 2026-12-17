@@ -110,6 +110,21 @@ REVISION.ajouterChapitre({
     }
   ],
 
+  exercices: [
+    {
+      titre: "Location de vélos",
+      enonce: `<p>Un loueur propose : tarif A, 2 € de l'heure ; tarif B, 5 € de caution non remboursée puis 1 € de l'heure. a) Écris le prix de chaque tarif pour x heures. b) À partir de combien d'heures le tarif B est-il plus intéressant ?</p>`,
+      correction: `<p>a) A : f(x) = 2x (linéaire). B : g(x) = x + 5 (affine).</p><p>b) On cherche g(x) &lt; f(x) : x + 5 &lt; 2x, soit 5 &lt; x. Au-delà de 5 heures, B est moins cher. À 5 h pile, les deux coûtent 10 €.</p><p>Graphiquement : les deux droites se croisent au point (5 ; 10), et après ce point la droite de B est en dessous.</p>`
+    },
+    {
+      titre: "Retrouver une fonction affine et étudier son signe",
+      enonce: `<p>f est affine, f(−1) = 5 et f(2) = −1. a) Détermine f(x). b) Dresse son tableau de signes.</p>`,
+      correction: `<p>a) m = (f(2) − f(−1)) / (2 − (−1)) = (−1 − 5) / 3 = −2. Puis f(−1) = −2 × (−1) + p = 2 + p = 5, donc p = 3. Ainsi f(x) = −2x + 3.</p>
+        <p>b) −2x + 3 = 0 donne x = 1,5. Comme m = −2 &lt; 0, f est positive avant 1,5 et négative après.</p>
+        <table class="signes"><tr><th>x</th><td>−∞</td><td>1,5</td><td>+∞</td></tr><tr><th>f(x)</th><td>+</td><td>0</td><td>−</td></tr></table>`
+    }
+  ],
+
   quiz: [
     { type: "choix", enonce: "Pour f(x) = 5 − 3x, que vaut m ?", choix: ["5", "−3", "3", "−5"], bonne: 1,
       explication: "m est le nombre devant x, avec son signe : −3. Le 5, c'est p." },
