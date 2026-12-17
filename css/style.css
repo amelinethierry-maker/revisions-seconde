@@ -120,6 +120,14 @@ table.signes td,table.signes th{border:1px solid var(--soft);padding:6px 14px}
 
 pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:15px}
 .bloc h3{margin-top:4px}
+.check{background:color-mix(in srgb,var(--hl) 22%,var(--bg));border-radius:12px;padding:12px 14px;margin:16px 0}
+.check>b:first-child{display:block;color:light-dark(#6b5a00,var(--hl));font-size:14px}
+.check p{margin:4px 0 10px;font-weight:600}
+.check .rep{font-weight:400;margin:10px 0 0}
+svg.droite{display:block;width:100%;max-width:520px;height:auto;margin:10px auto}
+.etapes{counter-reset:e;list-style:none;padding:0}
+.etapes li{counter-increment:e;position:relative;padding:6px 0 6px 40px}
+.etapes li::before{content:counter(e);position:absolute;left:0;top:4px;width:28px;height:28px;border-radius:50%;background:var(--pen);color:var(--pen-ink);display:grid;place-items:center;font-weight:700;font-size:14px}
 footer{padding:30px 0 40px;color:var(--soft);font-size:14px;border-top:1px solid var(--line);margin-top:30px}
 .note{font-size:14px;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

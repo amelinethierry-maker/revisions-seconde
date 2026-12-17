@@ -146,6 +146,13 @@
       document.getElementById("pc").innerHTML = bar(pctChapitre(k));
     }));
     if (document.getElementById("graphe")) labo();
+    app.querySelectorAll(".check").forEach(box => box.addEventListener("click", e => {
+      const b = e.target.closest("button[data-ok]"); if (!b || b.disabled) return;
+      box.querySelectorAll("button").forEach(x => { x.disabled = true; if (x.dataset.ok === "1") x.classList.add("bon"); });
+      if (b.dataset.ok !== "1") b.classList.add("faux");
+      const r = box.querySelector(".rep"); r.hidden = false;
+      r.insertAdjacentHTML("afterbegin", `<b>${b.dataset.ok === "1" ? "Exactement !" : "Pas tout à fait."}</b> `);
+    }));
     if (!run || run.cle !== k) run = { cle: k, mode: "quiz", questions: c.quiz.map((_, i) => [k, "quiz", i]), rep: {} };
     questionnaire(document.getElementById("quiz"), () => {
       const n = Object.entries(run.rep).filter(([i, v]) => juste(q(run.questions[i]), v)).length;
