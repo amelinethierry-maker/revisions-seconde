@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révisions Seconde</title>
+<meta name="claude:search" content="Site de révision pour les élèves de Seconde : fiches de cours courtes au ton accessible, mini-contrôles avec correction immédiate et évaluations trimestrielles notées sur 20. Le premier chapitre porte sur les fonctions affines en maths, avec une droite interactive réglable. Bandeau bleu stylo, surligneur jaune, papier quadrillé ; une barre de progression suit l'avancée par matière.">
+<meta name="description" content="Fiches de cours claires, mini-quiz et évaluations trimestrielles pour réviser la Seconde.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#accueil"><b>2<sup>de</sup></b> Révisions</a>
+  <span class="crumb" id="crumb"></span>
+</div></header>
+
+<main id="app"><div class="wrap"><p style="padding:30px 0">Chargement…</p></div></main>
+
+<footer><div class="wrap">
+  <p>Contenus conformes au programme de mathématiques de Seconde en vigueur à la rentrée 2026. Ta progression est enregistrée uniquement dans ce navigateur, sur cet appareil.</p>
+  <button type="button" class="btn ghost" id="effacer">Effacer ma progression</button>
+</div></footer>
+
+<!-- Contenu : la liste des matières, puis un fichier par chapitre -->
+<script src="contenu/programme.js"></script>
+<script src="contenu/maths/fonctions-affines.js"></script>
+<!-- Moteur du site (à ne pas modifier pour ajouter du contenu) -->
+<script src="js/app.js"></script>
+</body>
+</html>
