@@ -5,7 +5,9 @@
     1. copier contenu/maths/fonctions-affines.js sous un nouveau nom,
        changer son "id" et son contenu ;
     2. ajouter son id dans la liste "chapitres" de sa matière ci-dessous ;
-    3. ajouter une ligne <script src="contenu/..."></script> dans index.html.
+    3. ajouter une ligne <script src="contenu/...?v=N"></script> dans index.html
+       (et augmenter le ?v= de toutes les lignes à chaque mise à jour, pour que
+       les navigateurs des élèves rechargent bien les nouveaux fichiers).
 
   Pour ajouter une matière : ajouter un bloc dans "matieres"
   (tant que "chapitres" est vide, la matière s'affiche « bientôt »).
