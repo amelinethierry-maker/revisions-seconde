@@ -1,77 +1,130 @@
-/* CHAPITRE : Équations et inéquations (maths, Seconde, trimestre 1). */
+/*
+  CHAPITRE : Équations et inéquations (maths, Seconde, trimestre 1).
+  Cours vulgarisé : du concret vers la règle, un petit pas à la fois (modèle : nombres-reels.js).
+*/
+{
+const V = REVISION.verif, D = REVISION.droite;
+
 REVISION.ajouterChapitre({
   matiere: "maths",
   id: "equations-inequations",
   titre: "Équations et inéquations",
-  accroche: "Trouver x, et ne plus jamais oublier de retourner le signe.",
+  accroche: "Une équation, c'est une balance à garder en équilibre. Une inéquation, c'est presque pareil… avec un piège à connaître.",
   trimestre: 1,
-  duree: "30 min",
+  duree: "50 min",
 
   sections: [
     {
-      id: "premier-degre",
-      titre: "Les équations du premier degré",
+      id: "balance",
+      titre: "Une équation, c'est une balance",
       html: `
-        <p>Résoudre une équation, c'est trouver <b>toutes</b> les valeurs de x qui rendent l'égalité vraie. La règle d'or : on peut faire la même opération des deux côtés (ajouter, soustraire, multiplier ou diviser par un nombre non nul).</p>
+        <p>Sur une balance à deux plateaux, à gauche : <b>3 sacs identiques et un poids de 2 kg</b>. À droite : <b>14 kg</b>. La balance est en équilibre. Combien pèse un sac ?</p>
+        <ol class="etapes">
+          <li>On enlève 2 kg de chaque côté : la balance reste équilibrée. Il reste 3 sacs = 12 kg.</li>
+          <li>On partage chaque côté en 3 : 1 sac = 4 kg.</li>
+        </ol>
+        <p>En maths, on écrit la même chose avec x le poids d'un sac : <b>3x + 2 = 14</b>, donc 3x = 12, donc <b>x = 4</b>.</p>
+        <div class="formule">La règle d'or : on fait la même opération des deux côtés</div>
+        <p>On peut ajouter, soustraire, multiplier ou diviser (par un nombre qui n'est pas 0) : tant qu'on fait pareil à gauche et à droite, l'équilibre est conservé. <b>Résoudre</b>, c'est trouver toutes les valeurs de x qui rendent l'égalité vraie.</p>`
+    },
+    {
+      id: "premier-degre",
+      titre: "Étape 1 : résoudre une équation du premier degré",
+      html: `
+        <p><b>La méthode</b> :</p>
+        <ol class="etapes">
+          <li>Regroupe tous les x d'un côté (en ajoutant ou soustrayant).</li>
+          <li>Regroupe tous les nombres de l'autre côté.</li>
+          <li>Divise par le nombre devant x.</li>
+          <li>Vérifie en remplaçant x dans l'équation de départ.</li>
+        </ol>
         <div class="exemple"><b>Exemple : 3x − 7 = x + 5</b>
-          On regroupe les x à gauche : 3x − x = 5 + 7, soit 2x = 12, donc x = 6.<br>
+          On enlève x des deux côtés : 2x − 7 = 5.<br>
+          On ajoute 7 des deux côtés : 2x = 12.<br>
+          On divise par 2 : <b>x = 6</b>.<br>
           Vérification : 3 × 6 − 7 = 11 et 6 + 5 = 11. ✔</div>
-        <p>Une équation du type ax + b = 0 (avec a ≠ 0) a une seule solution : <b>x = −b / a</b>.</p>`
+        <div class="piege"><b>Erreur classique : 3x = 12, donc x = 12 − 3 = 9</b>
+          Pourquoi on se trompe : on applique « ça passe de l'autre côté en changeant de signe » à tout. Mais 3x veut dire 3 <b>fois</b> x : l'opération contraire d'une multiplication est une <b>division</b>. x = 12 ÷ 3 = 4.</div>
+        ${V("Résous 2x + 5 = 11.", ["x = 3", "x = 8", "x = 6"], 0, "On enlève 5 : 2x = 6. On divise par 2 : x = 3. Vérification : 2 × 3 + 5 = 11. ✔")}`
     },
     {
       id: "produit-nul",
-      titre: "Les équations produit nul",
+      titre: "Étape 2 : les équations « produit nul »",
       html: `
-        <p>Un produit est nul si et seulement si l'un de ses facteurs est nul :</p>
+        <p>Petite énigme : je multiplie deux nombres et je trouve 0. Que peux-tu dire ? Forcément, <b>l'un des deux vaut 0</b> (7 × 3 ne fait jamais 0, mais 7 × 0 oui).</p>
         <div class="formule">A × B = 0 ⟺ A = 0 ou B = 0</div>
         <div class="exemple"><b>Exemple : (2x − 4)(x + 3) = 0</b>
-          2x − 4 = 0 donne x = 2 ; x + 3 = 0 donne x = −3. Deux solutions : 2 et −3.</div>
-        <div class="piege"><b>Le piège qui coûte des points</b>
-          Pour résoudre x² = 5x, ne divise pas par x (tu perdrais la solution 0). On passe tout à gauche et on factorise : x² − 5x = 0, x(x − 5) = 0, donc x = 0 ou x = 5.</div>
-        <p>Même idée pour (x − 1)² = 9 : x − 1 = 3 ou x − 1 = −3, donc x = 4 ou x = −2.</p>`
+          Soit 2x − 4 = 0, donc x = 2. Soit x + 3 = 0, donc x = −3.<br>
+          Il y a <b>deux solutions</b> : 2 et −3.</div>
+        <p>C'est pour ça qu'on aime les formes <b>factorisées</b> : dès qu'on a un produit égal à 0, l'équation se casse en petites équations faciles.</p>
+        <div class="piege"><b>Erreur classique : x² = 5x, « je divise par x, donc x = 5 »</b>
+          Pourquoi on se trompe : diviser par x, c'est peut-être diviser par 0, ce qui est interdit. On perd une solution. La bonne méthode : tout passer à gauche, x² − 5x = 0, factoriser, x(x − 5) = 0, donc <b>x = 0 ou x = 5</b>.</div>
+        <p>Même idée pour (x − 1)² = 9 : ce qui est au carré vaut 3 ou −3. Donc x − 1 = 3 (x = 4) ou x − 1 = −3 (x = −2).</p>
+        ${V("Les solutions de (x − 1)(x + 7) = 0 sont…", ["1 et 7", "1 et −7", "−1 et 7"], 1, "x − 1 = 0 donne x = 1 ; x + 7 = 0 donne x = −7.")}`
     },
     {
       id: "inegalites",
-      titre: "Manipuler des inégalités",
+      titre: "Étape 3 : manipuler des inégalités, et LE piège",
       html: `
+        <p>Une inégalité, c'est comme une balance <b>penchée</b>. Si tu ajoutes 2 kg de chaque côté, elle reste penchée du même côté. Pareil si tu doubles tout. Donc :</p>
         <ul>
-          <li>Ajouter ou soustraire le même nombre des deux côtés : <b>le sens ne change pas</b>.</li>
-          <li>Multiplier ou diviser par un nombre <b>positif</b> : le sens ne change pas.</li>
-          <li>Multiplier ou diviser par un nombre <b>négatif</b> : <mark>on retourne le signe</mark>.</li>
+          <li>ajouter ou soustraire le même nombre : <b>le sens ne change pas</b> ;</li>
+          <li>multiplier ou diviser par un nombre <b>positif</b> : le sens ne change pas.</li>
         </ul>
-        <div class="exemple"><b>Pourquoi ?</b> 2 &lt; 5, mais en multipliant par −1 : −2 &gt; −5. Les négatifs rangent les nombres « à l'envers ».</div>
-        <p>On peut aussi additionner deux inégalités de même sens : si a &lt; b et c &lt; d, alors a + c &lt; b + d.</p>
-        <div class="astuce"><b>Comparer deux nombres</b>
-          Pour savoir si A &gt; B, étudie le signe de A − B. Si A − B &gt; 0, alors A &gt; B. Pour deux nombres positifs, on peut aussi regarder si A / B est plus grand ou plus petit que 1.</div>`
+        <p>Mais avec un nombre <b>négatif</b>, surprise. On sait que 2 &lt; 5. Multiplions par −1 : on obtient −2 et −5. Sur la droite graduée, −5 est <b>à gauche</b> de −2, donc −2 &gt; −5 :</p>
+        ${D({ min: -6, max: 6, points: [{ x: 2, txt: "2" }, { x: 5, txt: "5" }, { x: -2, txt: "−2" }, { x: -5, txt: "−5" }], label: "2 est avant 5, mais −5 est avant −2" })}
+        <div class="formule">× ou ÷ par un nombre négatif ⇒ on retourne le signe</div>
+        <p>En passant aux négatifs, l'ordre est inversé, comme dans un miroir.</p>
+        <div class="astuce"><b>Comparer deux nombres A et B</b>
+          Calcule A − B. Si c'est positif, A est le plus grand. Si c'est négatif, c'est B. Cette idée resservira souvent.</div>
+        ${V("Si x &lt; 4, alors −x ___ −4.", ["&lt;", "&gt;"], 1, "On multiplie par −1 (négatif), donc le sens se retourne : −x &gt; −4.")}`
     },
     {
       id: "inequations",
-      titre: "Résoudre une inéquation",
+      titre: "Étape 4 : résoudre une inéquation",
       html: `
-        <p>Même méthode que pour une équation, en surveillant le signe quand on divise. La réponse est un <b>intervalle</b>.</p>
+        <p>Même méthode que pour une équation, avec une seule différence : <b>si tu divises ou multiplies par un négatif, tu retournes le signe</b>. La réponse n'est plus un nombre, mais un <b>intervalle</b> (tout un morceau de la droite).</p>
         <div class="exemple"><b>Exemple : −2x + 6 &gt; 0</b>
-          −2x &gt; −6. On divise par −2, qui est négatif, donc on retourne : x &lt; 3.<br>
-          Solution : ]−∞ ; 3[.</div>
-        <p><b>Le signe d'un produit</b> se lit dans un tableau de signes, une ligne par facteur. Exemple pour (x − 2)(x + 1) :</p>
+          On enlève 6 : −2x &gt; −6.<br>
+          On divise par −2, qui est <b>négatif</b> : on retourne → x &lt; 3.<br>
+          Solution : <b>]−∞ ; 3[</b> (3 exclu car l'inégalité est stricte).
+          ${D({ min: -2, max: 6, intervalle: { infG: true, b: 3, fb: false }, label: "Intervalle ]−∞ ; 3[" })}</div>
+        <div class="astuce"><b>Vérifie avec un nombre</b>
+          Prends un nombre de la solution, par exemple 0 : −2 × 0 + 6 = 6 &gt; 0. ✔ Puis un nombre en dehors, par exemple 5 : −10 + 6 = −4, pas &gt; 0. ✔ Ta solution est cohérente.</div>
+        ${V("Les solutions de 3x ≤ 12 sont…", ["]−∞ ; 4]", "[4 ; +∞[", "]−∞ ; 4["], 0, "On divise par 3 (positif), le sens ne change pas : x ≤ 4. 4 est inclus (≤), donc ]−∞ ; 4].")}`
+    },
+    {
+      id: "signes",
+      titre: "Étape 5 : le signe d'un produit avec un tableau",
+      html: `
+        <p>Rappel de la règle des signes : (+) × (+) = +, (−) × (−) = +, et (+) × (−) = −. Pour savoir quand (x − 2)(x + 1) est positif ou négatif, on range tout dans un <b>tableau de signes</b>.</p>
+        <ol class="etapes">
+          <li><b>Trouve où chaque facteur s'annule</b> : x − 2 = 0 pour x = 2 ; x + 1 = 0 pour x = −1. Range ces valeurs dans l'ordre sur la première ligne.</li>
+          <li><b>Remplis une ligne par facteur</b> : x + 1 est négatif avant −1, positif après. x − 2 est négatif avant 2, positif après. (Astuce : après son zéro, mx + p a le signe de m.)</li>
+          <li><b>Multiplie colonne par colonne</b> avec la règle des signes.</li>
+        </ol>
         <table class="signes">
           <tr><th>x</th><td>−∞</td><td></td><td>−1</td><td></td><td>2</td><td></td><td>+∞</td></tr>
           <tr><th>x + 1</th><td></td><td>−</td><td>0</td><td>+</td><td></td><td>+</td><td></td></tr>
           <tr><th>x − 2</th><td></td><td>−</td><td></td><td>−</td><td>0</td><td>+</td><td></td></tr>
           <tr><th>produit</th><td></td><td>+</td><td>0</td><td>−</td><td>0</td><td>+</td><td></td></tr>
         </table>
-        <p>Donc (x − 2)(x + 1) ≤ 0 pour x ∈ [−1 ; 2].</p>
-        <div class="piege"><b>Pour un quotient</b>
-          Même tableau, mais la valeur qui annule le dénominateur est <b>interdite</b> : on met une double barre et on l'exclut toujours de la solution (crochet ouvert).</div>`
+        <p>On lit : (x − 2)(x + 1) ≤ 0 pour <b>x ∈ [−1 ; 2]</b>.</p>
+        <div class="piege"><b>Pour un quotient comme (x + 3)/(x − 1)</b>
+          Même tableau, mais quand le dénominateur vaut 0 (ici x = 1), la division est impossible : c'est une <b>valeur interdite</b>. On met une double barre dans le tableau et on l'exclut toujours de la solution.</div>
+        ${V("Pour x = 0, le produit (x − 2)(x + 1) est…", ["positif", "négatif", "nul"], 1, "(0 − 2)(0 + 1) = −2 : négatif. Cohérent avec le tableau, car 0 est entre −1 et 2.")}`
     },
     {
       id: "a-retenir",
-      titre: "À retenir en 30 secondes",
+      titre: "À retenir (la fiche de révision)",
       html: `
         <ul>
-          <li>Même opération des deux côtés. ax + b = 0 ⟺ x = −b/a.</li>
+          <li>Équation = balance : même opération des deux côtés. Toujours vérifier à la fin.</li>
+          <li>3x = 12 → on divise : x = 4.</li>
           <li>A × B = 0 ⟺ A = 0 ou B = 0. Ne jamais diviser par x.</li>
-          <li>Multiplier ou diviser par un négatif retourne le sens de l'inégalité.</li>
-          <li>Signe d'un produit ou d'un quotient : tableau de signes. Valeur interdite toujours exclue.</li>
+          <li>× ou ÷ par un négatif : on retourne le sens de l'inégalité.</li>
+          <li>Solution d'une inéquation = un intervalle.</li>
+          <li>Tableau de signes : zéros de chaque facteur, une ligne par facteur, puis règle des signes. Valeur interdite toujours exclue.</li>
         </ul>`
     }
   ],
@@ -80,7 +133,7 @@ REVISION.ajouterChapitre({
     {
       titre: "Quelle location choisir ?",
       enonce: `<p>Une location de voiture coûte, au choix : formule A, 30 € puis 0,20 € par km ; formule B, 0,50 € par km sans forfait. À partir de combien de kilomètres la formule A est-elle moins chère ?</p>`,
-      correction: `<p>Pour x km : A coûte 30 + 0,2x et B coûte 0,5x. On cherche 30 + 0,2x &lt; 0,5x.</p><p>30 &lt; 0,5x − 0,2x, soit 30 &lt; 0,3x, donc x &gt; 100 (on divise par 0,3, positif, le sens ne change pas).</p><p>Au-delà de 100 km, la formule A est moins chère. À 100 km pile, les deux coûtent 50 €.</p>`
+      correction: `<p>Pour x km : A coûte 30 + 0,2x et B coûte 0,5x. On cherche quand A &lt; B : 30 + 0,2x &lt; 0,5x.</p><p>On enlève 0,2x des deux côtés : 30 &lt; 0,3x. On divise par 0,3 (positif, le sens ne change pas) : x &gt; 100.</p><p>Au-delà de 100 km, la formule A est moins chère. À 100 km pile, les deux coûtent 50 €.</p>`
     },
     {
       titre: "Un tableau de signes complet",
@@ -92,7 +145,7 @@ REVISION.ajouterChapitre({
           <tr><th>3 − x</th><td></td><td>+</td><td></td><td>+</td><td>0</td><td>−</td><td></td></tr>
           <tr><th>produit</th><td></td><td>−</td><td>0</td><td>+</td><td>0</td><td>−</td><td></td></tr>
         </table>
-        <p>Le produit est strictement positif sur ]1/2 ; 3[.</p>`
+        <p>Le produit est strictement positif sur <b>]1/2 ; 3[</b>.</p>`
     }
   ],
 
@@ -134,3 +187,4 @@ REVISION.ajouterChapitre({
       explication: "Quotient positif à l'extérieur des racines. −3 est inclus (le quotient y vaut 0), 1 est interdit donc exclu." }
   ]
 });
+}

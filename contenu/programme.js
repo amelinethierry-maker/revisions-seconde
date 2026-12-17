@@ -65,3 +65,41 @@ REVISION.droite = function (o) {
   if (D) s += `<path d="M${X(D.a)} ${y - 14} V${y - 24} H${X(D.b)} V${y - 14}" fill="none" stroke="var(--pen)" stroke-width="2"/><text x="${(X(D.a) + X(D.b)) / 2}" y="${y - 30}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--pen)">${D.txt}</text>`;
   return `<svg class="droite" viewBox="0 0 ${W} 84" role="img" aria-label="${o.label || "Droite graduée"}">${s}</svg>`;
 };
+
+/*
+  REVISION.courbe({ xmin, xmax, ymin, ymax, f, morceaux, points, horiz, zone, label })
+    → un repère avec la courbe d'une fonction.
+      f: x => x * x - 1                         // la fonction à tracer
+      morceaux: [{ f, a, b }]                   // à la place de f, pour tracer par morceaux (ex. inverse)
+      points: [{ x: 2, y: 3, txt: "A" }]        // points à marquer
+      horiz: { y: 3, txt: "y = 3" }             // droite horizontale
+      zone: { a: -2, b: 2 }                     // morceau de l'axe des x à surligner
+*/
+REVISION.courbe = function (o) {
+  const W = 320, H = 240, m = 14;
+  const X = x => m + (x - o.xmin) * (W - 2 * m) / (o.xmax - o.xmin);
+  const Y = y => H - m - (y - o.ymin) * (H - 2 * m) / (o.ymax - o.ymin);
+  const f = n => String(Math.round(n * 100) / 100).replace(".", ",").replace("-", "−");
+  let s = "";
+  for (let x = Math.ceil(o.xmin); x <= o.xmax; x++) s += `<line x1="${X(x)}" y1="0" x2="${X(x)}" y2="${H}" stroke="var(--grid)"/>`;
+  for (let y = Math.ceil(o.ymin); y <= o.ymax; y++) s += `<line x1="0" y1="${Y(y)}" x2="${W}" y2="${Y(y)}" stroke="var(--grid)"/>`;
+  s += `<line x1="0" y1="${Y(0)}" x2="${W}" y2="${Y(0)}" stroke="var(--soft)" stroke-width="1.5"/><line x1="${X(0)}" y1="0" x2="${X(0)}" y2="${H}" stroke="var(--soft)" stroke-width="1.5"/>`;
+  s += `<text x="${X(1)}" y="${Y(0) + 15}" font-size="11" text-anchor="middle" fill="var(--soft)">1</text><text x="${X(0) - 6}" y="${Y(1) + 4}" font-size="11" text-anchor="end" fill="var(--soft)">1</text>`;
+  if (o.zone) s += `<line x1="${X(o.zone.a)}" y1="${Y(0)}" x2="${X(o.zone.b)}" y2="${Y(0)}" stroke="var(--acc)" stroke-width="7"/>`;
+  const pieces = o.morceaux || [{ f: o.f, a: o.xmin, b: o.xmax }];
+  pieces.forEach(p => {
+    let d = "", on = false;
+    for (let i = 0; i <= 240; i++) {
+      const x = p.a + (p.b - p.a) * i / 240, y = p.f(x);
+      if (!isFinite(y) || y > o.ymax + 3 || y < o.ymin - 3) { on = false; continue; }
+      d += (on ? "L" : "M") + X(x).toFixed(1) + " " + Y(y).toFixed(1); on = true;
+    }
+    s += `<path d="${d}" fill="none" stroke="var(--pen)" stroke-width="3.5" stroke-linejoin="round"/>`;
+  });
+  if (o.horiz) s += `<line x1="0" y1="${Y(o.horiz.y)}" x2="${W}" y2="${Y(o.horiz.y)}" stroke="var(--acc)" stroke-width="2.5" stroke-dasharray="7 5"/>` + (o.horiz.txt ? `<text x="${W - 6}" y="${Y(o.horiz.y) - 6}" font-size="13" font-weight="700" text-anchor="end" fill="var(--acc)">${o.horiz.txt}</text>` : "");
+  (o.points || []).forEach(p => {
+    if (p.guide) s += `<path d="M${X(p.x)} ${Y(0)} V${Y(p.y)} H${X(0)}" fill="none" stroke="var(--acc)" stroke-width="2" stroke-dasharray="4 4"/>`;
+    s += `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="5.5" fill="var(--hl)" stroke="var(--ink)" stroke-width="2"/>` + (p.txt ? `<text x="${X(p.x) + 8}" y="${Y(p.y) - 8}" font-size="13" font-weight="700" fill="var(--ink)">${p.txt}</text>` : "");
+  });
+  return `<svg class="droite" style="max-width:420px;background:var(--bg);border:1px solid var(--line);border-radius:12px" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.label || "Courbe d'une fonction"}">${s}</svg>`;
+};
