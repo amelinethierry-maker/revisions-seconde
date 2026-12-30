@@ -21,7 +21,7 @@ window.REVISION = {
     { id: "francais", nom: "Français", resume: "Poésie, roman, théâtre, méthode du commentaire.", chapitres: [] },
     { id: "histoire-geo", nom: "Histoire-géo", resume: "Méditerranée antique, Renaissance, Révolution…", chapitres: [] },
     { id: "physique-chimie", nom: "Physique-chimie", resume: "Corps purs, mélanges, mouvements, signaux.", chapitres: [] },
-    { id: "svt", nom: "SVT", resume: "Cellule, ADN, biodiversité, sols.", chapitres: [] },
+    { id: "svt", nom: "SVT", resume: "Cellule, ADN, SIDA, biodiversité, évolution.", chapitres: ["cellules", "cellule-vegetale", "adn", "sida", "metabolisme", "biodiversite", "evolution", "communication"] },
     { id: "ses", nom: "SES", resume: "Production, marchés, socialisation.", chapitres: [] },
     { id: "anglais", nom: "Anglais", resume: "Grammaire utile et vocabulaire par thème.", chapitres: [] }
   ],
