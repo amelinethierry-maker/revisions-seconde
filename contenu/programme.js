@@ -17,7 +17,7 @@
 */
 window.REVISION = {
   matieres: [
-    { id: "maths", nom: "Maths", resume: "Fonctions, nombres, géométrie, stats.", chapitres: ["nombres-reels", "arithmetique", "puissances-racines", "calcul-litteral", "equations-inequations", "generalites-fonctions", "fonctions-affines"] },
+    { id: "maths", nom: "Maths", resume: "Fonctions, nombres, géométrie, stats.", chapitres: ["nombres-reels", "arithmetique", "puissances-racines", "calcul-litteral", "equations-inequations", "generalites-fonctions", "fonctions-affines", "vecteurs"] },
     { id: "francais", nom: "Français", resume: "Poésie, roman, théâtre, méthode du commentaire.", chapitres: [] },
     { id: "histoire-geo", nom: "Histoire-géo", resume: "Méditerranée antique, Renaissance, Révolution…", chapitres: [] },
     { id: "physique-chimie", nom: "Physique-chimie", resume: "Corps purs, mélanges, mouvements, signaux.", chapitres: [] },
@@ -102,4 +102,30 @@ REVISION.courbe = function (o) {
     s += `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="5.5" fill="var(--hl)" stroke="var(--ink)" stroke-width="2"/>` + (p.txt ? `<text x="${X(p.x) + 8}" y="${Y(p.y) - 8}" font-size="13" font-weight="700" fill="var(--ink)">${p.txt}</text>` : "");
   });
   return `<svg class="droite" style="max-width:420px;background:var(--bg);border:1px solid var(--line);border-radius:12px" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.label || "Courbe d'une fonction"}">${s}</svg>`;
+};
+
+/*
+  REVISION.vecteurs({ xmin, xmax, ymin, ymax, axes, fleches, points, label })
+    → un quadrillage avec des flèches (vecteurs).
+      fleches: [{ a: [0, 0], b: [3, 2], txt: "u", c: "pen" }]   // c : pen, acc, ok ou soft
+      points:  [{ x: 1, y: 2, txt: "A" }]
+      axes: true                                                // dessine les axes du repère
+*/
+REVISION.vecteurs = function (o) {
+  const W = 320, m = 16, u = (W - 2 * m) / (o.xmax - o.xmin), H = Math.round(u * (o.ymax - o.ymin) + 2 * m);
+  const X = x => m + (x - o.xmin) * u, Y = y => H - m - (y - o.ymin) * u;
+  let s = "";
+  for (let x = Math.ceil(o.xmin); x <= o.xmax; x++) s += `<line x1="${X(x)}" y1="0" x2="${X(x)}" y2="${H}" stroke="var(--grid)"/>`;
+  for (let y = Math.ceil(o.ymin); y <= o.ymax; y++) s += `<line x1="0" y1="${Y(y)}" x2="${W}" y2="${Y(y)}" stroke="var(--grid)"/>`;
+  if (o.axes) s += `<line x1="0" y1="${Y(0)}" x2="${W}" y2="${Y(0)}" stroke="var(--soft)" stroke-width="1.5"/><line x1="${X(0)}" y1="0" x2="${X(0)}" y2="${H}" stroke="var(--soft)" stroke-width="1.5"/><text x="${X(1)}" y="${Y(0) + 14}" font-size="11" text-anchor="middle" fill="var(--soft)">1</text><text x="${X(0) - 5}" y="${Y(1) + 4}" font-size="11" text-anchor="end" fill="var(--soft)">1</text>`;
+  (o.fleches || []).forEach(f => {
+    const c = `var(--${f.c || "pen"})`, x1 = X(f.a[0]), y1 = Y(f.a[1]), x2 = X(f.b[0]), y2 = Y(f.b[1]);
+    const L = Math.hypot(x2 - x1, y2 - y1) || 1, dx = (x2 - x1) / L, dy = (y2 - y1) / L, h = 12, w = 6;
+    const bx = x2 - dx * h, by = y2 - dy * h;
+    s += `<line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" stroke="${c}" stroke-width="3.5" stroke-linecap="round"${f.pointille ? ' stroke-dasharray="6 5"' : ""}/>`;
+    s += `<polygon points="${x2},${y2} ${bx - dy * w},${by + dx * w} ${bx + dy * w},${by - dx * w}" fill="${c}"/>`;
+    if (f.txt) s += `<text x="${(x1 + x2) / 2 - dy * 14}" y="${(y1 + y2) / 2 + dx * 14 + 5}" font-size="15" font-weight="700" text-anchor="middle" fill="${c}">${f.txt}</text>`;
+  });
+  (o.points || []).forEach(p => { s += `<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="4.5" fill="var(--ink)"/>` + (p.txt ? `<text x="${X(p.x) + (p.dx || -8)}" y="${Y(p.y) + (p.dy || -8)}" font-size="14" font-weight="700" text-anchor="middle" fill="var(--ink)">${p.txt}</text>` : ""); });
+  return `<svg class="droite" style="max-width:420px;background:var(--bg);border:1px solid var(--line);border-radius:12px" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.label || "Vecteurs dans un quadrillage"}">${s}</svg>`;
 };

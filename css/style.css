@@ -131,3 +131,7 @@ svg.droite{display:block;width:100%;max-width:520px;height:auto;margin:10px auto
 footer{padding:30px 0 40px;color:var(--soft);font-size:14px;border-top:1px solid var(--line);margin-top:30px}
 .note{font-size:14px;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* notation vecteur : <span class="v">AB</span> */
+.v{display:inline-block;position:relative;padding-top:.45em;line-height:1;font-style:normal}
+.v::before{content:"";position:absolute;left:1px;right:3px;top:.18em;border-top:1.6px solid currentColor}
+.v::after{content:"";position:absolute;right:0;top:calc(.18em - 3px);border:3.5px solid transparent;border-left:6px solid currentColor;border-right:0}
